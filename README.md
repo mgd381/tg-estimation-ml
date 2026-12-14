@@ -8,7 +8,7 @@ This repository contains the data, analysis scripts, trained models, and results
  
 > Estimating black globe temperature from conventional meteorological variables for WBGT assessment in Lima, Peru.
  
-Heat stress assessment using the Wet Bulb Globe Temperature (WBGT) index is limited at conventional meteorological stations that do not measure black globe temperature (Tg). This study developed Multiple Linear Regression (MLR) and Random Forest (RF) models to estimate Tg from air temperature, wind speed, and solar radiation recorded at the Alexander von Humboldt Meteorological Observatory, Universidad Nacional Agraria La Molina, Lima, Peru. Relative humidity was excluded because it added almost no predictive skill, was not statistically significant (p = 0.28) under HAC standard errors, and increased collinearity. Models were trained using daytime observations (10:00–16:00 local time) from January–March 2025, evaluated with five-fold cross-validation grouped by calendar day, and then evaluated independently with data from 20–26 January 2026, a period of elevated temperatures. Solar radiation was the main driver of Tg (r = 0.79), followed by air temperature (r = 0.64). In cross-validation, RF outperformed MLR, with an RMSE of 1.21 °C versus 1.46 °C and an R² of 0.83 versus 0.77. In the independent evaluation, RF achieved an R² of 0.89 and an RMSE of 1.22 °C, whereas MLR yielded 0.81 and 1.62 °C. Both models underestimated the highest Tg values. WBGT computed with estimated Tg agreed closely with the reference WBGT (RMSE of 0.21 °C for RF and 0.29 °C for MLR). These findings support RF as a promising approach for estimating Tg at stations lacking globe thermometers in Lima. However, because both datasets came from a single observatory and covered only daytime hours, transferability across sites, climates, and full diurnal cycles remains to be evaluated.
+Heat stress assessment using the Wet Bulb Globe Temperature (WBGT) index is limited at conventional meteorological stations that do not measure black globe temperature (Tg). This study developed Multiple Linear Regression (MLR) and Random Forest (RF) models to estimate Tg from air temperature, wind speed, and solar radiation recorded at the Alexander von Humboldt Meteorological Observatory, Universidad Nacional Agraria La Molina, Lima, Peru. Relative humidity was excluded because it added almost no predictive skill, was not statistically significant (p = 0.28) under HAC standard errors, and increased the VIF of air temperature. Models were trained using daytime observations (10:00–16:00 local time) from January–March 2025, evaluated with five-fold cross-validation grouped by calendar day, and then evaluated independently with data from 20–26 January 2026, a period of elevated temperatures. Solar radiation showed the strongest correlation with Tg (r = 0.79), followed by air temperature (r = 0.64). In cross-validation, RF outperformed MLR, with an RMSE of 1.21 °C versus 1.46 °C and an R² of 0.83 versus 0.77. In the independent evaluation, RF achieved an R² of 0.89 and an RMSE of 1.22 °C, whereas MLR yielded 0.81 and 1.62 °C. Both models underestimated the highest Tg values. WBGT computed with estimated Tg agreed closely with the reference WBGT (RMSE of 0.21 °C for RF and 0.29 °C for MLR). These findings support RF as a promising approach for estimating Tg at stations lacking globe thermometers in Lima. However, because both datasets came from a single observatory and covered only daytime hours, transferability across sites, climates, and full diurnal cycles remains to be evaluated.
  
 ---
  
@@ -17,10 +17,11 @@ Heat stress assessment using the Wet Bulb Globe Temperature (WBGT) index is limi
 The study was conducted at the **Alexander von Humboldt Meteorological Observatory (AVH)**, located at the **Universidad Nacional Agraria La Molina (UNALM)** in Lima, Peru.
  
 Meteorological observations were collected during:
- 
-- **January–March 2025** (model development and validation)
-- **20–26 January 2026** (independent external evaluation)
-Only observations recorded between **10:00 AM and 4:00 PM (local time, UTC−5)** were considered, corresponding to the period of maximum solar forcing and greatest heat stress.
+
+- January–March 2025 (model development and validation).
+- 20–26 January 2026 (independent external evaluation).
+
+Only observations recorded between 10:00 and 16:00 local time (UTC−5) were considered, corresponding to the period of maximum solar forcing.
  
 ---
  
@@ -31,7 +32,8 @@ The predictive models estimate **Black Globe Temperature (Tg)** using the follow
 - Air temperature (T, °C)
 - Solar radiation (SR, W m⁻²)
 - Wind speed (W, m s⁻¹)
-- Relative humidity (RH, %): evaluated during variable selection, but **not included in the final models**. It is still used to estimate the wet-bulb temperature (Stull, 2011) in the WBGT calculation.
+- Relative humidity (RH, %): evaluated during predictor selection but excluded from the final Tg estimation models because it provided negligible additional predictive skill. It is still used to estimate thermodynamic wet-bulb temperature (Stull, 2011) as a proxy for natural wet-bulb temperature in the WBGT calculation.
+- 
 Two predictor configurations are compared in the final analysis:
  
 | Configuration | Predictors | Role |
@@ -53,6 +55,9 @@ MLR models were fitted for all 15 combinations of the four predictors and ranked
 - Variance Inflation Factor (VIF) for both configurations
 - Random Forest feature importance
 - Correlation analysis
+
+RH was excluded because its contribution was negligible: its coefficient was not statistically significant under HAC standard errors (p = 0.278), and it accounted for only 2.1% of the feature importance in the four-predictor RF model. All VIF values remained below 5, although including RH increased the VIF of air temperature from 1.25 to 3.10.
+
 ### 2. Predictive Modeling
  
 For each configuration (3 and 4 variables), two models were trained:
