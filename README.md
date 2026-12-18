@@ -33,7 +33,8 @@ The predictive models estimate **Black Globe Temperature (Tg)** using the follow
 - Solar radiation (SR, W m⁻²)
 - Wind speed (W, m s⁻¹)
 - Relative humidity (RH, %): evaluated during predictor selection but excluded from the final Tg estimation models because it provided negligible additional predictive skill. It is still used to estimate thermodynamic wet-bulb temperature (Stull, 2011) as a proxy for natural wet-bulb temperature in the WBGT calculation.
-- 
+
+
 Two predictor configurations are compared in the final analysis:
  
 | Configuration | Predictors | Role |
