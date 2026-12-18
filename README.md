@@ -171,4 +171,4 @@ If you use this repository or its methodology in your work, please cite the asso
  
 ## License
  
-This repository is intended for academic and research purposes.
+This project is licensed under the MIT License. See the LICENSE file for details.
